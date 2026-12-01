@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topology optimisation of a quadcopter arm – Rakesh Kumar Sah</title>
+<meta name="description" content="SIMP topology optimisation of a 300 mm drone arm in Ansys: 68 % less mass, and a material change from HDPE to carbon-fibre prepreg.">
+<link rel="canonical" href="https://rakeshsah740.github.io/projects/drone-arm.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Topology optimisation of a quadcopter arm">
+<meta property="og:description" content="SIMP topology optimisation of a 300 mm drone arm in Ansys: 68 % less mass, and a material change from HDPE to carbon-fibre prepreg.">
+<meta property="og:url" content="https://rakeshsah740.github.io/projects/drone-arm.html">
+<meta property="og:image" content="https://rakeshsah740.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Rakesh Kumar Sah</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../#projects">Projects</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#skills">Skills</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <a class="back" href="../#projects">Back to all projects</a>
+    <h1>Topology optimisation of a quadcopter arm</h1>
+    <p class="lead">A drone arm has to be light, but it also has to stay stiff, or the drone becomes hard to control. I started from a plain beam, let topology optimisation in Ansys remove the material that carries no load, and then checked stress and deformation for two materials.</p>
+    <dl class="factbox">
+        <dt>Course</dt><dd>Optimisation in Applications, Bauhaus-Universität Weimar</dd>
+        <dt>Date</dt><dd>September 2025</dd>
+        <dt>Team</dt><dd>Individual project</dd>
+        <dt>Tools</dt><dd>Ansys Workbench (Static Structural, Structural Optimization), SpaceClaim, MATLAB</dd>
+    </dl>
+  </div>
+</div>
+<div class="article">
+  <div class="wrap">
+    <div class="prose">
+    <h2>Model and loads</h2>
+    </div>
+    <figure class="fig wide">
+      <img src="../assets/img/drone-geometry.webp" width="1154" height="563" loading="lazy" alt="Grey square beam with a round connector at one end and a mount at the other">
+      <figcaption>Starting geometry in Ansys: the 300 mm arm with its connector and mount.</figcaption>
+    </figure>
+    <div class="prose">
+    <ul>
+      <li>Arm length 300 mm, square cross-section 20 × 20 mm</li>
+      <li>Thrust of 10 N per arm, 40 N for the whole drone</li>
+      <li>Propeller torque of 0.1 N·m, plus gravity</li>
+      <li>Fixed support at the connector</li>
+    </ul>
+    <p>In HDPE, the first design had very low stress but bent by almost 6 mm. It was heavy and too flexible at the same time, with a lot of material that did no work.</p>
+
+    <h2>Optimisation</h2>
+    <p>I used the density-based SIMP method (mixable density) with minimum compliance as the goal, which means maximum stiffness. The convergence accuracy was 0.1 %, and at least 20 % of the mass had to remain.</p>
+    </div>
+    <figure class="fig mid">
+      <img src="../assets/img/drone-optimised.webp" width="896" height="634" loading="lazy" alt="Ansys topology density plot showing a lattice-like arm with openings along its length">
+      <figcaption>Topology density after 136 iterations. Orange elements are kept, the rest is removed.</figcaption>
+    </figure>
+    <div class="prose">
+    <ul class="results">
+      <li>Converged after 136 iterations</li>
+      <li>Volume reduced from 124,360 mm³ to 37,338 mm³</li>
+      <li>Mass reduced from 0.1224 kg to 0.039 kg, which is 68 % lighter</li>
+    </ul>
+    <p>The final mass is 31.85 % of the original rather than the 20 % limit, but it was the lightest layout that still made sense as a structure.</p>
+
+    <h2>Choosing the material</h2>
+    <p>The optimised shape in HDPE had a problem. It deformed by 18.34 mm, and the maximum stress of 30.5 MPa was above the yield strength of HDPE, 28.39 MPa. The new shape alone was not enough; the material had to change as well.</p>
+    <p>With epoxy carbon UD prepreg, the same arm deformed only 0.20 mm, at a maximum stress of 25.5 MPa. That is about 99 times less deformation than the optimised HDPE arm and about 29 times less than the original design.</p>
+    </div>
+    <div class="fig-pair">
+      <figure class="fig ">
+      <img src="../assets/img/drone-hdpe-stress.webp" width="1076" height="506" loading="lazy" alt="Ansys equivalent stress plot of the optimised arm in HDPE">
+      <figcaption>Equivalent stress in the optimised HDPE arm, with a maximum of 30.5 MPa.</figcaption>
+    </figure>
+      <figure class="fig ">
+      <img src="../assets/img/drone-carbon-deformation.webp" width="1076" height="506" loading="lazy" alt="Ansys total deformation plot of the optimised carbon-fibre arm, blue at the support and red at the tip">
+      <figcaption>Total deformation of the optimised carbon-fibre arm: 0.20 mm at the tip.</figcaption>
+    </figure>
+    </div>
+    <div class="prose">
+    <h2>Optimisation methods in MATLAB</h2>
+    <p>The same project included smaller optimisation tasks in MATLAB:</p>
+    <ul>
+      <li>Linear optimisation solved graphically, and the effect of an added constraint</li>
+      <li>Steepest descent with the Armijo rule, conjugate gradient (Polak-Ribière), Nelder-Mead and Powell, compared on one test function. Powell needed only 6 iterations, against 22 for steepest descent and 38 for conjugate gradient.</li>
+      <li>The penalty method with different penalty factors</li>
+      <li>KKT conditions</li>
+    </ul>
+    <nav class="next" aria-label="More projects"><a href="codefd.html">Previous: CodeFD flow solver</a><a href="structural-dynamics.html">Next: Calibration and damage detection</a></nav>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap small">
+    <p>© 2026 Rakesh Kumar Sah, Weimar</p>
+    <p><a href="../legal.html">Legal notice and privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

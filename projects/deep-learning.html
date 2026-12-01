@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep learning for computer vision – Rakesh Kumar Sah</title>
+<meta name="description" content="Six PyTorch assignments: MNIST, STL-10, CIFAR-10 with Lightning, Faster R-CNN on PASCAL VOC, VAE/VQGAN, and PointNet.">
+<link rel="canonical" href="https://rakeshsah740.github.io/projects/deep-learning.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Deep learning for computer vision">
+<meta property="og:description" content="Six PyTorch assignments: MNIST, STL-10, CIFAR-10 with Lightning, Faster R-CNN on PASCAL VOC, VAE/VQGAN, and PointNet.">
+<meta property="og:url" content="https://rakeshsah740.github.io/projects/deep-learning.html">
+<meta property="og:image" content="https://rakeshsah740.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Rakesh Kumar Sah</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../#projects">Projects</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#skills">Skills</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <a class="back" href="../#projects">Back to all projects</a>
+    <h1>Deep learning for computer vision</h1>
+    <p class="lead">Six individual assignments that went from a small classifier to object detection and generative models. Each one was set up as an installable Python package, trained with PyTorch on a GPU, and submitted through GitHub Classroom.</p>
+    <dl class="factbox">
+        <dt>Course</dt><dd>Deep Learning for Computer Vision, Bauhaus-Universität Weimar</dd>
+        <dt>Date</dt><dd>Winter semester 2025/26</dd>
+        <dt>Team</dt><dd>Individual assignments</dd>
+        <dt>Tools</dt><dd>PyTorch, PyTorch Lightning, timm, Albumentations, torchinfo, TensorBoard</dd>
+    </dl>
+  </div>
+</div>
+<div class="article">
+  <div class="wrap">
+    <div class="prose">
+    <h2>1. Classification on MNIST</h2>
+    <p>A three-layer fully connected network for handwritten digits, packaged as a small library. Test accuracy: 96.3 %.</p>
+    </div>
+    <figure class="fig mid">
+      <img src="../assets/img/dlcv-mnist.webp" width="1400" height="709" loading="lazy" alt="Eight handwritten digits with true and predicted labels, all correct">
+      <figcaption>The first eight test images, all classified correctly.</figcaption>
+    </figure>
+    <div class="prose">
+    <h2>2. A CNN on STL-10, trained badly on purpose</h2>
+    <p>I trained the same custom CNN in three configurations: one that under-fits, one that over-fits, and a good one. Test accuracy was 14.5 %, 31.1 % and 63.1 %. The good configuration used data augmentation, early stopping and learning-rate scheduling. I also saved, loaded and froze model weights.</p>
+
+    <h2>3. A modern training stack on CIFAR-10</h2>
+    <p>Three models in PyTorch Lightning: a null model, EfficientNet-B0 from timm, and a CNN-transformer hybrid. Albumentations for augmentation, torchinfo for model summaries, and TensorBoard for logs and confusion matrices. The hardest pairs to tell apart were automobile and truck, cat and dog, and ship and airplane.</p>
+
+    <h2>4. Object detection on PASCAL VOC 2012</h2>
+    <p>Faster R-CNN with a pretrained ResNet-18 backbone from timm. I wrote the region proposal network (RPN) head and the ROI heads myself. The model reached a validation mAP@0.5 of 0.53.</p>
+
+    <h2>5. Generative models</h2>
+    <p>A VAE, a VQ-VAE, a VQGAN and an autoregressive transformer that works on the VQGAN codes. The VQGAN gave the best reconstructions, with an FID of 0.032 against 0.065 for the VAE and 0.066 for the VQ-VAE. The transformer then generated new images class by class.</p>
+
+    <h2>6. 3D deep learning</h2>
+    <p>PointNet with a T-Net for classifying point clouds.</p>
+    <nav class="next" aria-label="More projects"><a href="structural-dynamics.html">Previous: Calibration and damage detection</a><span></span></nav>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap small">
+    <p>© 2026 Rakesh Kumar Sah, Weimar</p>
+    <p><a href="../legal.html">Legal notice and privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

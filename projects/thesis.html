@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fatigue life prediction for a new aluminium alloy – Rakesh Kumar Sah</title>
+<meta name="description" content="Master's thesis: predicting S-N curves of a new aluminium alloy with Kriging, XGBoost, neural networks and physics-informed neural networks.">
+<link rel="canonical" href="https://rakeshsah740.github.io/projects/thesis.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fatigue life prediction for a new aluminium alloy">
+<meta property="og:description" content="Master's thesis: predicting S-N curves of a new aluminium alloy with Kriging, XGBoost, neural networks and physics-informed neural networks.">
+<meta property="og:url" content="https://rakeshsah740.github.io/projects/thesis.html">
+<meta property="og:image" content="https://rakeshsah740.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Rakesh Kumar Sah</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../#projects">Projects</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#skills">Skills</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <a class="back" href="../#projects">Back to all projects</a>
+    <h1>Fatigue life prediction for a new aluminium alloy</h1>
+    <p class="lead">Fatigue tests are slow. Every point on an S-N curve is a specimen loaded until it breaks, sometimes for millions of cycles, so a new alloy rarely has enough data. In my Master's thesis I try to predict the S-N curve of a new aluminium alloy from its chemical composition and heat treatment, and to say how certain that prediction is.</p>
+    <dl class="factbox">
+        <dt>Type</dt><dd>Master's thesis, Bauhaus-Universität Weimar</dd>
+        <dt>Status</dt><dd>In progress, to be finished in March 2027</dd>
+        <dt>Tools</dt><dd>Python, JAX/Flax, scikit-learn, XGBoost, Ansys Workbench</dd>
+    </dl>
+  </div>
+</div>
+<div class="article">
+  <div class="wrap">
+    <div class="prose">
+    <h2>The data</h2>
+    <p>I start from existing experimental fatigue test data. For each alloy, the dataset holds the amounts of 12 alloying elements (Al, Si, Fe, Cu, Mn, Mg, Cr, Ni, Zn, Pb, Sn, Ti) and three static properties: Young's modulus E, tensile strength R<sub>m</sub> and yield strength R<sub>p0.2</sub>. The latest version has about 1,800 S-N data points for up to 56 alloys.</p>
+    <p>Seven alloys are kept aside as a test set, and the split is grouped by alloy. A model never sees a single point of a test alloy during training, which is the fair way to test a prediction for a new alloy. The test data alone was not enough, so I added synthetic data from Ansys (see below).</p>
+
+    <h2>Four models compared</h2>
+    <ul>
+      <li><strong>Kriging:</strong> Gaussian process regression in scikit-learn. It gives each test alloy an S-N curve with a confidence band, so you can see where the model is unsure.</li>
+      <li><strong>XGBoost:</strong> the library version, with feature importance to see which inputs matter. I also wrote XGBoost from scratch, in NumPy and in JAX, with squared loss and Huber loss, and compared it with the library.</li>
+      <li><strong>Neural network:</strong> a plain network in JAX/Flax.</li>
+      <li><strong>Physics-informed neural network (PINN):</strong> a network in JAX/Flax whose loss also contains a fatigue-life equation. I work with the Basquin, Stromeyer, Sendeckyj and Kohout-Věchet models.</li>
+    </ul>
+
+    <h2>More physics is not always better</h2>
+    <p>In a PINN, the total loss is the data error plus a weight times the physics error. It is tempting to think that more physics gives a better model. My results so far say otherwise. When I gave the Basquin term a large weight, R² on the test alloys dropped sharply and even became negative.</p>
+    <p>The reason makes sense once you see it. Basquin's law depends only on the stress amplitude, so a strong Basquin term pushes the network to ignore composition and heat treatment, which is exactly what it is supposed to learn. I also compare the Basquin constants the PINN learns with constants fitted the classical way, and I test how well the models extrapolate for single alloys.</p>
+
+    <h2>Synthetic data from Ansys</h2>
+    </div>
+    <figure class="fig mid">
+      <img src="../assets/img/thesis-din-specimen.webp" width="1008" height="771" loading="lazy" alt="Grey 3D model of a round tensile specimen with threaded ends">
+      <figcaption>Tensile specimen to DIN 50125 form B, modelled in Ansys DesignModeler.</figcaption>
+    </figure>
+    <div class="prose">
+    <p>I modelled a tensile specimen to DIN 50125 form B (d<sub>0</sub> = 6 mm, L<sub>0</sub> = 30 mm, M10 thread) and ran Static Structural and the Fatigue Tool with a load ratio of R = −1. I increased the transition radius from 5 to 10 mm and checked the stress concentration at the fillet. The stress amplitudes for the synthetic data were sampled within the tested range of each alloy with Latin hypercube sampling.</p>
+
+    <h2>Further analysis</h2>
+    <ul>
+      <li>Principal component analysis (PCA) of the alloy compositions</li>
+      <li>Screening of the material inputs</li>
+      <li>Bilinear S-N curves and a search for the knee point</li>
+      <li>Nonlinear least-squares fits of the Kohout-Věchet curve for each alloy</li>
+    </ul>
+
+    <h2>Background reading</h2>
+    <p>My literature review covers wrought, cast and heat-treatable aluminium alloys and the effect of the alloying elements; low- and high-cycle fatigue; S-N models from Basquin and Coffin-Manson to mean-stress correction, Stromeyer, Weibull, Kohout-Věchet and Sendeckyj; and how ANN, SVM, random forest and XGBoost have been used for fatigue prediction, and where they fall short.</p>
+
+    <p class="note">The thesis is still in progress, so this page describes the method rather than final numbers. I have left out plots based on the experimental test data.</p>
+    <nav class="next" aria-label="More projects"><span></span><a href="codefd.html">Next: CodeFD flow solver</a></nav>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap small">
+    <p>© 2026 Rakesh Kumar Sah, Weimar</p>
+    <p><a href="../legal.html">Legal notice and privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

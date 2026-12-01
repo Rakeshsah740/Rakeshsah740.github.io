@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration, signal processing and damage detection – Rakesh Kumar Sah</title>
+<meta name="description" content="MATLAB studies on model calibration, regularised inverse problems, FFT and wavelets, damage detection in a cantilever beam, and a first PINN.">
+<link rel="canonical" href="https://rakeshsah740.github.io/projects/structural-dynamics.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calibration, signal processing and damage detection">
+<meta property="og:description" content="MATLAB studies on model calibration, regularised inverse problems, FFT and wavelets, damage detection in a cantilever beam, and a first PINN.">
+<meta property="og:url" content="https://rakeshsah740.github.io/projects/structural-dynamics.html">
+<meta property="og:image" content="https://rakeshsah740.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Rakesh Kumar Sah</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../#projects">Projects</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#skills">Skills</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <a class="back" href="../#projects">Back to all projects</a>
+    <h1>Calibration, signal processing and damage detection</h1>
+    <p class="lead">How do you get stiffness, damping or damage out of measurements that are always a bit noisy? This course project was a series of MATLAB studies on that question, from least-squares calibration to a first physics-informed neural network.</p>
+    <dl class="factbox">
+        <dt>Course</dt><dd>Design and Interpretation of Experiments, Chair of Modelling and Simulation of Structures</dd>
+        <dt>Date</dt><dd>Winter semester 2024/25, submitted in March 2025</dd>
+        <dt>Team</dt><dd>Two people, with Nabaggala Jessica</dd>
+        <dt>Grade</dt><dd>1.9</dd>
+        <dt>Tools</dt><dd>MATLAB, Deep Learning Toolbox</dd>
+    </dl>
+  </div>
+</div>
+<div class="article">
+  <div class="wrap">
+    <div class="prose">
+    <h2>Model calibration</h2>
+    <p>We identified the stiffness, damping and mass of an equation of motion from measurements with 0 to 9 % noise, using least squares. We plotted the cost-function contours, compared MATLAB's fmincon and fminsearch, and added Tikhonov regularisation with prior values.</p>
+
+    <h2>Inverse problems</h2>
+    <p>For tomography reconstruction and model updating we compared the result without regularisation against SVD, TSVD, Tikhonov and iterative methods, and chose the regularisation parameter with the L-curve.</p>
+
+    <h2>Signal processing</h2>
+    <p>We worked with the DFT and FFT, noise and signal averaging, and the FFT of equation-of-motion responses, to see how damping, stiffness and mass shift the spectrum. For one damped system the FFT peak was at 0.488 Hz, 2.9 % away from the theoretical natural frequency of 0.503 Hz. When the stiffness rose from 2 to 50 N/m, the peak moved from 0.244 to 1.124 Hz, following the square root of the stiffness as expected.</p>
+    <p>Other tools in this part: power spectral density, auto- and cross-correlation, coherence, discrete and continuous wavelet transforms, and low-pass filters.</p>
+
+    <h2>Damage detection in a cantilever beam</h2>
+    <p>We modelled a 10 m cantilever beam and identified its first four natural frequencies: 3.38, 21.0, 58.9 and 115.1 Hz. We then studied how the location and severity of damage, noise and damping change these frequencies, and used cross-correlation and cross-spectral density between measurement points.</p>
+    </div>
+    <div class="fig-pair">
+      <figure class="fig ">
+      <img src="../assets/img/die-mode-shapes.webp" width="700" height="525" loading="lazy" alt="Three small plots of the first three mode shapes of a beam">
+      <figcaption>The first three mode shapes of the cantilever beam.</figcaption>
+    </figure>
+      <figure class="fig ">
+      <img src="../assets/img/die-cross-correlation.webp" width="700" height="525" loading="lazy" alt="Cross-correlation plot, symmetric around zero time lag">
+      <figcaption>Cross-correlation between the signals at 2 m and at 10 m along the beam.</figcaption>
+    </figure>
+    </div>
+    <div class="prose">
+    <h2>A first physics-informed neural network</h2>
+    <p>With MATLAB's Deep Learning Toolbox we identified the diffusion coefficient of the heat equation from data. The loss combined the PDE residual with the misfit to the data. We tested how the amount of data, the width of the hidden layers, the number of iterations and the initial guess affect the result. This small exercise was my first contact with physics-informed networks, the topic I later chose for my thesis.</p>
+    <nav class="next" aria-label="More projects"><a href="drone-arm.html">Previous: Drone arm optimisation</a><a href="deep-learning.html">Next: Deep learning for computer vision</a></nav>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap small">
+    <p>© 2026 Rakesh Kumar Sah, Weimar</p>
+    <p><a href="../legal.html">Legal notice and privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>

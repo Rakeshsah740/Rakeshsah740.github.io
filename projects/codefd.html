@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeFD: a Lattice Boltzmann flow solver in Python – Rakesh Kumar Sah</title>
+<meta name="description" content="A 2D Lattice Boltzmann (D2Q9, BGK) solver written from scratch in Python and tested on cavity, Couette, Poiseuille and cylinder flows.">
+<link rel="canonical" href="https://rakeshsah740.github.io/projects/codefd.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CodeFD: a Lattice Boltzmann flow solver in Python">
+<meta property="og:description" content="A 2D Lattice Boltzmann (D2Q9, BGK) solver written from scratch in Python and tested on cavity, Couette, Poiseuille and cylinder flows.">
+<meta property="og:url" content="https://rakeshsah740.github.io/projects/codefd.html">
+<meta property="og:image" content="https://rakeshsah740.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../">Rakesh Kumar Sah</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../#projects">Projects</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#skills">Skills</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-head">
+  <div class="wrap">
+    <a class="back" href="../#projects">Back to all projects</a>
+    <h1>CodeFD: a Lattice Boltzmann flow solver in Python</h1>
+    <p class="lead">Instead of solving the Navier–Stokes equations directly, the Lattice Boltzmann method moves particle distributions around a grid in two simple steps: collide, then stream. Together with Polina Evgrafova, I built a 2D solver with this method from scratch and tested it on classic flow problems.</p>
+    <dl class="factbox">
+        <dt>Type</dt><dd>Special project, Chair of Applied Mathematics, Bauhaus-Universität Weimar</dd>
+        <dt>Date</dt><dd>Submitted in July 2025</dd>
+        <dt>Team</dt><dd>Two people, with Polina Evgrafova</dd>
+        <dt>My part</dt><dd>All of the code. In the report, 75 % of the introduction and half of the literature review, conclusion, future work and bibliography.</dd>
+        <dt>Tools</dt><dd>Python, NumPy, Matplotlib</dd>
+        <dt>Code</dt><dd><a href="https://github.com/Rakeshsah740/CodeFD">github.com/Rakeshsah740/CodeFD</a></dd>
+    </dl>
+  </div>
+</div>
+<div class="article">
+  <div class="wrap">
+    <figure class="fig wide">
+      <img src="../assets/img/codefd-cylinder-vortex.webp" width="1600" height="745" loading="lazy" alt="Vorticity field behind a cylinder in a channel, with alternating red and blue vortices">
+      <figcaption>Vorticity behind a cylinder in a channel after 20,000 steps (τ = 0.6, Re ≈ 1837). Vortices break away from the top and bottom of the cylinder in turn.</figcaption>
+    </figure>
+    <div class="prose">
+    <h2>How the solver works</h2>
+    <p>The solver uses a D2Q9 lattice: at every grid node, nine distribution functions move in nine directions. Each time step has two parts. In the collision step the distributions relax towards equilibrium, using the BGK model. In the streaming step they move on to the neighbouring nodes. From the distributions we then calculate density and velocity, the values an engineer actually cares about.</p>
+    </div>
+    <figure class="fig narrow">
+      <img src="../assets/img/codefd-d2q9.webp" width="900" height="636" loading="lazy" alt="Diagram of a lattice node with nine velocity directions labelled f0 to f8">
+      <figcaption>The nine directions of the D2Q9 lattice.</figcaption>
+    </figure>
+    <div class="prose">
+    <p>I wrote the code object-oriented in Python and NumPy: initialisation, equilibrium distribution, collision, streaming, boundary conditions, macroscopic values, visualisation and error tracking. For the moving lid I derived the Zou/He velocity boundary condition for the top wall; the other walls use bounce-back. To check convergence, the code tracks the absolute and relative change of the velocity field between steps.</p>
+
+    <h2>Seven test cases</h2>
+    <ul>
+      <li>Lid-driven cavity flow, in square and rectangular domains</li>
+      <li>Cavity with a circular obstacle</li>
+      <li>Cavity with a square obstacle</li>
+      <li>Cavity with two lids, moving in the same or in opposite directions</li>
+      <li>Couette flow</li>
+      <li>Poiseuille flow</li>
+      <li>Flow over a cylinder</li>
+    </ul>
+    </div>
+    <div class="fig-pair">
+      <figure class="fig ">
+      <img src="../assets/img/codefd-streamlines.webp" width="447" height="451" loading="lazy" alt="Blue streamlines in a square cavity, with one large central vortex and small vortices in the bottom corners">
+      <figcaption>Streamlines in the lid-driven cavity at Re = 1500: one main vortex and smaller corner vortices.</figcaption>
+    </figure>
+      <figure class="fig ">
+      <img src="../assets/img/codefd-cavity-vertical.webp" width="1000" height="1382" loading="lazy" alt="Vorticity field in a tall rectangular cavity, with one large vortex near the top">
+      <figcaption>Vorticity in a tall rectangular cavity (τ = 0.6, lid speed 0.3, Re = 1350).</figcaption>
+    </figure>
+    </div>
+    <div class="prose">
+    <h2>Results</h2>
+    <ul class="results">
+      <li>The cavity flows showed the expected main vortex and secondary corner vortices, in line with published results.</li>
+      <li>Couette flow gave a straight-line velocity profile and Poiseuille flow a parabola, both matching the analytical solutions.</li>
+      <li>Behind the cylinder, the wake stayed steady at high viscosity (τ = 1.2, Re ≈ 262) and shed vortices at low viscosity (τ = 0.6, Re ≈ 1837).</li>
+      <li>For our setups, the method stayed usable up to about Re ≈ 3000.</li>
+    </ul>
+    </div>
+    <figure class="fig wide">
+      <img src="../assets/img/codefd-cylinder-steady.webp" width="1600" height="760" loading="lazy" alt="Vorticity behind a cylinder with a steady, symmetric wake">
+      <figcaption>The same cylinder at τ = 1.2 (Re ≈ 262). At this higher viscosity the wake stays steady.</figcaption>
+    </figure>
+    <div class="prose">
+    <h2>Limits and next steps</h2>
+    <p>The Lattice Boltzmann method is simple and flexible, but it only works well for weakly compressible flows at low speed, and fine grids need a lot of memory. Our round obstacles are stair steps on the grid, which costs accuracy. Next steps would be interpolated boundaries for curved walls (for example the Bouzidi method), lift and drag from momentum exchange, a comparison with Ansys or OpenFOAM, and an extension to 3D.</p>
+    <p>The full source code is on GitHub: <a href="https://github.com/Rakeshsah740/CodeFD">github.com/Rakeshsah740/CodeFD</a>.</p>
+    <nav class="next" aria-label="More projects"><a href="thesis.html">Previous: Fatigue life prediction</a><a href="drone-arm.html">Next: Drone arm optimisation</a></nav>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap small">
+    <p>© 2026 Rakesh Kumar Sah, Weimar</p>
+    <p><a href="../legal.html">Legal notice and privacy</a></p>
+  </div>
+</footer>
+</body>
+</html>
